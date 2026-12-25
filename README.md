@@ -219,8 +219,8 @@ Omit any of the intake parameters and **Step 0's Hard-Stop Gate** pauses automat
 Full environment breakdown, historical methodology A/B notes, and unverified boundaries live in [docs/VALIDATION.md](docs/VALIDATION.md):
 
 - **Locally verified (`2026-12-25`, macOS arm64 / Python 3.13.17):** `python3 scripts/verify.py` passes all file/link/frontmatter/zero-path hygiene checks and `7/7` synthetic positive and negative controls (`.md` + stdlib `.docx`); `audit_repo.py` (`0` warnings, `0` errors) and `validate-skill-bundle.py` (`core 226/226`) pass; clean-room execution verified from an isolated temporary directory.
-- **Cross-platform CI (`.github/workflows/verify.yml`):** Automated matrix running `scripts/verify.py` across `ubuntu-latest`, `macos-latest`, and `windows-latest` on Python `3.9`, `3.11`, and `3.13` (recorded in [docs/VALIDATION.md](docs/VALIDATION.md) once live CI completes).
-- **Not yet verified on real target hardware/hosts:** Windows interactive PowerShell CJK `.docx` console paths outside CI, Python `3.8` runner matrix, `.docx` files with complex Word track-changes or embedded OLE/EMF objects, and live multi-skill side-by-side routing across third-party host profiles (Claude Code, Cursor, Gemini CLI, OpenCode).
+- **Cross-platform CI (`.github/workflows/verify.yml`):** Automated matrix running `scripts/verify.py` across `ubuntu-latest`, `macos-latest`, and `windows-latest` on Python `3.11`, `3.12`, and `3.13` (recorded in [docs/VALIDATION.md](docs/VALIDATION.md)).
+- **Not yet verified on real target hardware/hosts:** Windows interactive PowerShell CJK `.docx` console paths outside CI, Python `3.8` / `3.10` runner matrices (Python `3.9` passed on macOS and Windows in Run `#51773355875`; Ubuntu 26.04 runners no longer ship Python 3.9), `.docx` files with complex Word track-changes or embedded OLE/EMF objects, and live multi-skill side-by-side routing across third-party host profiles (Claude Code, Cursor, Gemini CLI, OpenCode).
 
 ---
 
