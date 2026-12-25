@@ -30,7 +30,7 @@ Prior to public packaging, the `v0.2.0` methodology and telemetry guards were st
 
 - **Date**: 2026-12-25
 - **Public Repository**: [`Tao-of-Sailing/doc-compression-skill`](https://github.com/Tao-of-Sailing/doc-compression-skill) (`MIT`)
-- **Core Preservation Diff**: Confirmed via `diff -u` against the clean handoff package that `scripts/compare_compression.py` engine/guard logic, `scripts/verify.py` T1–T7 synthetic controls, and `references/*.md` core methodology stayed unchanged apart from naming (`doc-compression-skill`), MIT attribution header lines, expanded `REQUIRED_FILES` / bilingual README link checks, and explicit `PYTHONUTF8=1` subprocess encoding for Windows compatibility.
+- **Core Preservation Diff**: Confirmed via `diff -u` against the clean handoff package that `scripts/compare_compression.py` engine/guard logic, `scripts/verify.py` T1–T7 synthetic controls, and `references/*.md` core methodology stayed unchanged apart from naming (`doc-compression-skill`), MIT attribution header lines, escaping `35%%-45%%` in `compare_compression.py`'s `argparse` `--help` string (caught during `.skill` round-trip verification), expanded `REQUIRED_FILES` / bilingual README link / `--help` smoke checks in `verify.py`, and explicit `PYTHONUTF8=1` subprocess encoding for Windows compatibility.
 
 ### 3.1 Local Audits & Clean-Room Check (Apple Silicon macOS / Python 3.13.17)
 

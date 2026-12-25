@@ -1283,7 +1283,7 @@ def main(argv: List[str]) -> int:
     )
     parser.add_argument(
         "--target-range",
-        help="Optional overall pure-body retention bounds (e.g. 0.35-0.45 or 35%-45%).",
+        help="Optional overall pure-body retention bounds (e.g. 0.35-0.45 or 35%%-45%%).",
     )
     parser.add_argument(
         "--allow-asset-drop",

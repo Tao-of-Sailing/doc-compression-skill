@@ -195,6 +195,11 @@ def check_structure_and_hygiene() -> List[str]:
 def run_functional_tests() -> List[str]:
     failures: List[str] = []
 
+    # T0: CLI --help must render cleanly without argparse format errors
+    rc, out, err = run_compare(["--help"])
+    if rc != 0 or "--profile" not in out:
+        failures.append(f"T0 --help failed (rc={rc}): {err}")
+
     with tempfile.TemporaryDirectory(prefix="doc_compression_verify_") as td:
         tmp = Path(td)
 
