@@ -219,7 +219,7 @@ py -3 scripts\compare_compression.py path\to\report.docx path\to\report.compress
 完整环境记录、打包前私有语料方法论 A/B 摘要与待测边界见 [docs/VALIDATION.md](docs/VALIDATION.md)：
 
 - **本机已实测（`2026-12-25`，macOS arm64 / Python 3.13.17）**：`python3 scripts/verify.py` 全部文件/链接/frontmatter/零路径隐私检查与 `7/7` 合成正反控制用例（含 `.md` 与纯标准库 `.docx`）通过；`audit_repo.py`（`0` 警告、`0` 错误）与 `validate-skill-bundle.py`（`core 226/226`）通过；干净临时目录脱离复制试跑通过。
-- **跨平台 CI（`.github/workflows/verify.yml`）**：在 `ubuntu-latest`、`macos-latest`、`windows-latest` 与 Python `3.11` / `3.12` / `3.13` 矩阵自动执行 `scripts/verify.py`（实测结果同步记录于 [docs/VALIDATION.md](docs/VALIDATION.md)）。
+- **跨平台 CI（`.github/workflows/verify.yml`）**：在 `ubuntu-latest`、`windows-latest`（Python `3.11` / `3.12` / `3.13`）及 `macos-latest`（Python `3.13`）矩阵自动执行 `scripts/verify.py`（实测结果同步记录于 [docs/VALIDATION.md](docs/VALIDATION.md)）。
 - **尚未在真实目标环境全面实测**：CI 之外的实体 Windows PowerShell 中文路径 `.docx` 控制台编码、Python `3.8` / `3.10` 独立矩阵（Python `3.9` 已在 Run `#51773355875` 的 macOS 与 Windows 上通过，Ubuntu 26.04 运行器不再内置 Python 3.9）、含复杂修订痕迹或嵌入式 OLE/EMF 对象的 `.docx` 边界，以及 Claude Code / Cursor / Gemini CLI / OpenCode 中与其他技能并排的实机路由压测。
 
 ---
